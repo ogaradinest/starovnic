@@ -63,46 +63,21 @@ body {
 .btn:active { transform: translateY(1px); }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
 .btn-primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
-.btn-ghost { background: transparent; box-shadow: none; border-color: transparent; color: var(--text-muted); }
-.btn-ghost:hover { background: var(--accent-soft); border-color: transparent; color: var(--text); }
 .btn-icon { width: 42px; height: 42px; padding: 0; font-size: 22px; line-height: 1; display: inline-grid; place-items: center; }
 .btn[disabled] { opacity: .5; cursor: not-allowed; }
-input[type="password"], input[type="search"], .select {
+input[type="search"], .select {
   font: inherit; color: var(--text); background: var(--surface);
   border: 1px solid var(--border); border-radius: 12px; padding: 9px 14px; min-height: 44px;
   transition: border-color .15s, box-shadow .15s;
 }
-input[type="password"]:focus, input[type="search"]:focus, .select:focus {
+input[type="search"]:focus, .select:focus {
   outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
 }
-.eyebrow, .field-label, .label { font-size: 13px; font-weight: 600; color: var(--text-muted); letter-spacing: .02em; }
+.eyebrow, .label { font-size: 13px; font-weight: 600; color: var(--text-muted); letter-spacing: .02em; }
 .stamp { font-size: 13px; color: var(--text-muted); opacity: .7; }
 
-/* ── lock screen ── */
-.lock {
-  min-height: 100%; display: grid; place-items: center; padding: 24px 16px 64px; position: relative;
-  background:
-    radial-gradient(1200px 600px at 15% 10%, var(--bg-2), transparent 60%),
-    radial-gradient(900px 500px at 90% 90%, color-mix(in srgb, var(--her) 18%, transparent), transparent 60%),
-    var(--bg);
-}
-.lock-card {
-  width: min(420px, 100%); display: flex; flex-direction: column; gap: 12px;
-  padding: 36px 32px 28px; background: var(--surface); border-radius: 24px; box-shadow: var(--shadow-lg);
-  text-align: center;
-}
-.lock-card::before {
-  content: ""; display: block; width: 56px; height: 56px; margin: 0 auto 4px; border-radius: 50%;
-  background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235F8068' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21v-7'/%3E%3Cpath d='M12 14c-3.5 0-6-2.2-6-5.3C6 5.5 8.7 3 12 3s6 2.5 6 5.7c0 3.1-2.5 5.3-6 5.3z'/%3E%3Cpath d='M12 14l-3-3M12 12l3-3'/%3E%3C/svg%3E") center / 30px no-repeat;
-}
-.lock-card h1 { font-family: var(--serif); font-size: clamp(38px, 10vw, 48px); font-weight: 600; letter-spacing: -.01em; line-height: 1.05; margin: 0; }
-.lock-card .eyebrow { margin: -6px 0 16px; font-size: 15px; font-weight: 500; }
-.lock-card .field-label { text-align: left; margin-top: 4px; }
-.check { display: flex; gap: 10px; align-items: center; font-size: 15px; color: var(--text-muted); text-align: left; }
-.check input { width: 18px; height: 18px; accent-color: var(--accent); }
-.lock-card .btn-primary { margin-top: 6px; padding: 12px 18px; font-size: 16px; }
-.lock-msg { min-height: 1.4em; margin: 0; font-weight: 600; color: #B4594A; }
-.lock .stamp { position: absolute; bottom: 18px; right: 20px; }
+/* ── loading ── */
+.loading { min-height: 100%; display: grid; place-items: center; padding: 24px 16px; font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--text-muted); text-align: center; }
 
 /* ── app shell ── */
 .app { height: 100%; display: flex; flex-direction: column; background: var(--bg); }

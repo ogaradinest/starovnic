@@ -1,4 +1,3 @@
-import { loadEnvelope, unlockWithPassword, unlockWithRemembered, forget, photoUrl } from './crypto.js';
 import { buildModel, layout, CARD_H } from './layout.js';
 
 const $ = (id) => document.getElementById(id);
@@ -34,30 +33,28 @@ function lifeLine(p) {
   return parts.join(' · ');
 }
 
-// ── unlock ────────────────────────────────────────────────────────────
+// ── load ──────────────────────────────────────────────────────────────
 async function start() {
-  try { await loadEnvelope(); } catch (e) { $('lock-msg').textContent = e.message; $('unlock').disabled = true; return; }
-  const tree = await unlockWithRemembered();
-  if (tree) return open(tree);
-  $('lock-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = $('unlock');
-    btn.disabled = true; btn.textContent = 'Se deschide…'; $('lock-msg').textContent = '';
-    const t = await unlockWithPassword($('pw').value, $('remember').checked);
-    btn.disabled = false; btn.textContent = 'Intră';
-    if (!t) { $('lock-msg').textContent = 'Parolă greșită.'; $('pw').select(); return; }
-    open(t);
-  });
-  $('pw').focus();
+  // leftover from the time the site had a password
+  try { localStorage.removeItem('starovnic.key'); } catch { /* ignore */ }
+  try {
+    const res = await fetch('data/tree.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    open(await res.json());
+  } catch (e) {
+    console.error(e);
+    $('app').hidden = true;
+    $('loading').hidden = false;
+    $('loading-msg').textContent = 'Arborele nu s-a putut încărca. Reîncarcă pagina.';
+  }
 }
 
 function open(tree) {
   meta = tree.meta || {};
   model = buildModel(tree);
   view = layout(model);
-  $('lock').hidden = true;
+  $('loading').hidden = true;
   $('app').hidden = false;
-  $('pw').value = '';
   fillLines();
   render();
   initPanZoom();
@@ -229,7 +226,6 @@ function initPanZoom() {
   $('zoom-out').onclick = () => { const r = r0(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1 / 1.3); };
   $('fit').onclick = fit;
   $('brand').onclick = (e) => { e.preventDefault(); closePanel(); fit(); };
-  $('logout').onclick = () => { forget(); location.hash = ''; location.reload(); };
 }
 
 // ── search ────────────────────────────────────────────────────────────
@@ -310,7 +306,7 @@ function renderPanel(p) {
   const marriages = p.couples.filter((c) => c.b && (c.data || c.tip || c.loc || c.note));
 
   const facts = [
-    ['Născut', [p.nascut, p.loc].filter(Boolean).join(', ')],
+    [p.nascut ? 'Născut' : 'Locul nașterii', [p.nascut, p.loc].filter(Boolean).join(', ')],
     ['Decedat', p.decedat],
     ['Generația', String(p.g)],
     ['Linia', String(p.linie || '').split(';').map((s) => s.trim()).filter(Boolean).join(' · ')],
@@ -338,9 +334,9 @@ function renderPanel(p) {
 function photoSection(p) {
   const grid = el('div', { class: 'photos' });
   for (const f of p.foto) {
-    const img = el('img', { alt: `Fotografie: ${displayName(p)}` });
+    const img = el('img', { src: 'photos/' + encodeURIComponent(f.file), alt: `Fotografie: ${displayName(p)}` });
     const btn = el('button', { type: 'button', 'aria-label': 'Mărește fotografia', onclick: () => { $('lb-img').src = img.src; $('lb-img').alt = img.alt; $('lightbox').hidden = false; } }, img);
-    photoUrl(f.file, f.type).then((u) => { img.src = u; }).catch(() => btn.remove());
+    img.addEventListener('error', () => btn.remove());
     grid.append(btn);
   }
   return el('section', {}, el('div', { class: 'label', text: 'Fotografii' }), grid);

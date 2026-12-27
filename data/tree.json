@@ -1,0 +1,1242 @@
+{
+ "meta": {
+  "email": "",
+  "publicat": "2026-12-27T13:00:15.717Z"
+ },
+ "people": [
+  {
+   "id": "P001",
+   "nume": "Magardician",
+   "sex": "y",
+   "gen": 1,
+   "linie": "Megherlich Neculai-Marian",
+   "eticheta": "tatăl lui Minas",
+   "src": "A2"
+  },
+  {
+   "id": "P002",
+   "sex": "x",
+   "gen": 1,
+   "linie": "Megherlich Neculai-Marian",
+   "eticheta": "soția lui Magardician",
+   "src": "A3"
+  },
+  {
+   "id": "P003",
+   "sex": "y",
+   "gen": 1,
+   "linie": "Megherlich Neculai-Marian",
+   "note": "din Babadag",
+   "eticheta": "tatăl Virginiei",
+   "src": "A5"
+  },
+  {
+   "id": "P004",
+   "sex": "x",
+   "gen": 1,
+   "linie": "Megherlich Neculai-Marian",
+   "note": "din Babadag",
+   "eticheta": "mama Virginiei",
+   "src": "A6"
+  },
+  {
+   "id": "P005",
+   "prenume": "Tudose",
+   "sex": "y",
+   "gen": 1,
+   "linie": "Megherlich Neculai-Marian",
+   "src": "A8"
+  },
+  {
+   "id": "P006",
+   "prenume": "Feodosia",
+   "sex": "x",
+   "gen": 1,
+   "linie": "Megherlich Neculai-Marian",
+   "src": "A11"
+  },
+  {
+   "id": "P007",
+   "prenume": "Hleb",
+   "sex": "y",
+   "gen": 1,
+   "linie": "Megherlich Neculai-Marian",
+   "src": "A13"
+  },
+  {
+   "id": "P008",
+   "prenume": "Feodosia",
+   "porecla": "Vassa",
+   "sex": "x",
+   "gen": 1,
+   "linie": "Megherlich Neculai-Marian",
+   "src": "A18"
+  },
+  {
+   "id": "P009",
+   "prenume": "Minas",
+   "nume": "Magardician",
+   "sex": "y",
+   "mama": "P002",
+   "tata": "P001",
+   "gen": 2,
+   "linie": "Megherlich Neculai-Marian",
+   "src": "B3"
+  },
+  {
+   "id": "P010",
+   "prenume": "Virginia",
+   "sex": "x",
+   "mama": "P004",
+   "tata": "P003",
+   "gen": 2,
+   "linie": "Megherlich Neculai-Marian",
+   "note": "probabil turcoaica. Tatal meu isi aminteste de ea ca il intampina cu \"avram\"",
+   "src": "B5"
+  },
+  {
+   "id": "P011",
+   "prenume": "Toma",
+   "nume": "Pricopie",
+   "sex": "y",
+   "mama": "P006",
+   "tata": "P005",
+   "gen": 2,
+   "linie": "Megherlich Neculai-Marian",
+   "note": "tibeicar; nu stia sa inoate, ii placea secarica. Dadea la somn cu broaste. Cand se imbata ii placea sa cante Sapte Gaste Potcovite. Il lasa pe tatic sa bage degetul in secarica, avea gust de ouzo. Cand se imbata stranuta de 40 de ori, la fel ca Ignat si ca padre. Nu-i placeau cartofii iahnie, ii faceau jegaraie. A fost la Balcic in WW1. A trecut Dunarea pe gheata cu padre.",
+   "src": "B8"
+  },
+  {
+   "id": "P012",
+   "prenume": "Alexandru",
+   "sex": "y",
+   "mama": "P006",
+   "tata": "P005",
+   "gen": 2,
+   "linie": "Megherlich Neculai-Marian",
+   "src": "B9"
+  },
+  {
+   "id": "P013",
+   "prenume": "Anisim",
+   "sex": "y",
+   "mama": "P006",
+   "tata": "P005",
+   "gen": 2,
+   "linie": "Megherlich Neculai-Marian",
+   "src": "B10"
+  },
+  {
+   "id": "P014",
+   "prenume": "Marea",
+   "sex": "x",
+   "mama": "P006",
+   "tata": "P005",
+   "gen": 2,
+   "linie": "Megherlich Neculai-Marian",
+   "src": "B11"
+  },
+  {
+   "id": "P015",
+   "prenume": "Dunea",
+   "sex": "x",
+   "mama": "P008",
+   "tata": "P007",
+   "gen": 2,
+   "linie": "Megherlich Neculai-Marian",
+   "note": "a avut un baiat, marinar Vanea",
+   "src": "B13"
+  },
+  {
+   "id": "P016",
+   "prenume": "Domnica",
+   "sex": "x",
+   "mama": "P008",
+   "tata": "P007",
+   "gen": 2,
+   "linie": "Megherlich Neculai-Marian",
+   "note": "a fost la Venetia, amorezata de un italian",
+   "src": "B14"
+  },
+  {
+   "id": "P017",
+   "prenume": "Natalia",
+   "nume": "Tudose",
+   "porecla": "Babica bolnava",
+   "sex": "x",
+   "mama": "P008",
+   "tata": "P007",
+   "gen": 2,
+   "linie": "Megherlich Neculai-Marian",
+   "note": "bilute din lut, covrigi gri, plugusor in carciuma, furat poarta, furat carnati, furat presuri din blocul turn",
+   "src": "B15"
+  },
+  {
+   "id": "P018",
+   "prenume": "Culina",
+   "sex": "x",
+   "mama": "P008",
+   "tata": "P007",
+   "gen": 2,
+   "linie": "Megherlich Neculai-Marian",
+   "src": "B16"
+  },
+  {
+   "id": "P019",
+   "prenume": "Hripena",
+   "sex": "x",
+   "mama": "P008",
+   "tata": "P007",
+   "gen": 2,
+   "linie": "Megherlich Neculai-Marian",
+   "src": "B17"
+  },
+  {
+   "id": "P020",
+   "prenume": "Pricop",
+   "sex": "y",
+   "mama": "P008",
+   "tata": "P007",
+   "gen": 2,
+   "linie": "Megherlich Neculai-Marian",
+   "src": "B18"
+  },
+  {
+   "id": "P021",
+   "prenume": "Maria",
+   "sex": "x",
+   "mama": "P010",
+   "tata": "P009",
+   "gen": 3,
+   "linie": "Megherlich Neculai-Marian",
+   "src": "C3"
+  },
+  {
+   "id": "P022",
+   "prenume": "Ignat",
+   "nume": "Megherlich",
+   "sex": "y",
+   "mama": "P010",
+   "tata": "P009",
+   "loc": "Braila?",
+   "gen": 3,
+   "linie": "Megherlich Neculai-Marian",
+   "src": "C4"
+  },
+  {
+   "id": "P023",
+   "prenume": "Dumitru",
+   "porecla": "dedea Mitea",
+   "sex": "y",
+   "mama": "P017",
+   "tata": "P011",
+   "gen": 3,
+   "linie": "Megherlich Neculai-Marian",
+   "src": "C11"
+  },
+  {
+   "id": "P024",
+   "prenume": "Vavila",
+   "sex": "y",
+   "mama": "P017",
+   "tata": "P011",
+   "gen": 3,
+   "linie": "Megherlich Neculai-Marian",
+   "src": "C12"
+  },
+  {
+   "id": "P025",
+   "prenume": "Timofte",
+   "sex": "y",
+   "mama": "P017",
+   "tata": "P011",
+   "gen": 3,
+   "linie": "Megherlich Neculai-Marian",
+   "src": "C13"
+  },
+  {
+   "id": "P026",
+   "prenume": "Nadia",
+   "nume": "Tudose",
+   "sex": "x",
+   "mama": "P017",
+   "tata": "P011",
+   "loc": "Braila",
+   "gen": 3,
+   "linie": "Megherlich Neculai-Marian",
+   "src": "C14"
+  },
+  {
+   "id": "P027",
+   "prenume": "Neculai-Marian",
+   "nume": "Megherlich",
+   "sex": "y",
+   "mama": "P026",
+   "tata": "P022",
+   "loc": "Braila",
+   "gen": 4,
+   "linie": "Megherlich Neculai-Marian",
+   "note": "nascut pe Citadelei #6",
+   "src": "D6"
+  },
+  {
+   "id": "P028",
+   "prenume": "George",
+   "nume": "Megherlich",
+   "sex": "y",
+   "mama": "P026",
+   "tata": "P022",
+   "gen": 4,
+   "linie": "Megherlich Neculai-Marian",
+   "src": "D7"
+  },
+  {
+   "id": "P029",
+   "prenume": "Ion",
+   "nume": "Megherlich",
+   "sex": "y",
+   "mama": "P026",
+   "tata": "P022",
+   "gen": 4,
+   "linie": "Megherlich Neculai-Marian",
+   "src": "D8"
+  },
+  {
+   "id": "P030",
+   "prenume": "Daniel",
+   "nume": "Megherlich",
+   "sex": "y",
+   "mama": "P064",
+   "tata": "P027",
+   "loc": "Braila",
+   "gen": 5,
+   "linie": "Megherlich Neculai-Marian; Megherlich Tatiana",
+   "src": "E17"
+  },
+  {
+   "id": "P031",
+   "prenume": "Cristian",
+   "nume": "Megherlich",
+   "sex": "y",
+   "mama": "P064",
+   "tata": "P027",
+   "gen": 5,
+   "linie": "Megherlich Neculai-Marian; Megherlich Tatiana",
+   "src": "E18"
+  },
+  {
+   "id": "P032",
+   "prenume": "Victor",
+   "nume": "Megherlich",
+   "sex": "y",
+   "mama": "P086",
+   "tata": "P030",
+   "gen": 6,
+   "linie": "Megherlich Neculai-Marian; Megherlich Tatiana; Manolescu Vasile; Manolescu Elena",
+   "src": "F38"
+  },
+  {
+   "id": "P033",
+   "prenume": "Tudor",
+   "sex": "y",
+   "gen": 1,
+   "linie": "Megherlich Tatiana",
+   "note": "un om inalt cu barba mare",
+   "src": "A19"
+  },
+  {
+   "id": "P034",
+   "prenume": "Agapia",
+   "sex": "x",
+   "gen": 1,
+   "linie": "Megherlich Tatiana",
+   "src": "A20"
+  },
+  {
+   "id": "P035",
+   "sex": "y",
+   "gen": 1,
+   "linie": "Megherlich Tatiana",
+   "eticheta": "tatăl Maurei",
+   "src": "A22"
+  },
+  {
+   "id": "P036",
+   "sex": "x",
+   "gen": 1,
+   "linie": "Megherlich Tatiana",
+   "eticheta": "mama Maurei",
+   "src": "A23"
+  },
+  {
+   "id": "P037",
+   "prenume": "Petre",
+   "nume": "Znagoveanu",
+   "sex": "y",
+   "gen": 1,
+   "linie": "Megherlich Tatiana",
+   "note": "fam Petrov la origine",
+   "src": "A25"
+  },
+  {
+   "id": "P038",
+   "prenume": "Pistimia",
+   "sex": "x",
+   "gen": 1,
+   "linie": "Megherlich Tatiana",
+   "src": "A30"
+  },
+  {
+   "id": "P039",
+   "prenume": "Trofim",
+   "nume": "Leonte",
+   "sex": "y",
+   "gen": 1,
+   "linie": "Megherlich Tatiana",
+   "note": "ucrainian? . Leonte nume romanecsc? Castorit cu Palaheea",
+   "src": "A32"
+  },
+  {
+   "id": "P040",
+   "prenume": "Pelaghia",
+   "porecla": "Pelaheea",
+   "sex": "x",
+   "gen": 1,
+   "linie": "Megherlich Tatiana",
+   "src": "A36"
+  },
+  {
+   "id": "P041",
+   "prenume": "Maria",
+   "porecla": "Marea",
+   "sex": "x",
+   "gen": 1,
+   "linie": "Megherlich Tatiana",
+   "note": "A DOUA SOTIA A LUI TROFIM",
+   "src": "A37"
+  },
+  {
+   "id": "P042",
+   "prenume": "Gavrila",
+   "sex": "y",
+   "mama": "P034",
+   "tata": "P033",
+   "gen": 2,
+   "linie": "Megherlich Tatiana",
+   "src": "B20"
+  },
+  {
+   "id": "P043",
+   "prenume": "Maura",
+   "sex": "x",
+   "mama": "P036",
+   "tata": "P035",
+   "decedat": "anii 60",
+   "gen": 2,
+   "linie": "Megherlich Tatiana",
+   "note": "a murit in anii 60, o femeie inalta",
+   "src": "B22"
+  },
+  {
+   "id": "P044",
+   "prenume": "Agafia",
+   "nume": "Znagoveanu",
+   "sex": "x",
+   "mama": "P038",
+   "tata": "P037",
+   "gen": 2,
+   "linie": "Megherlich Tatiana",
+   "note": "fata Dunea, baiat Mihai ivanov + Elena +frate Erofei care a murit, scia poezii, tanti pasa are cartea",
+   "src": "B25"
+  },
+  {
+   "id": "P045",
+   "prenume": "Marfa",
+   "nume": "Znagoveanu",
+   "sex": "x",
+   "mama": "P038",
+   "tata": "P037",
+   "gen": 2,
+   "linie": "Megherlich Tatiana",
+   "src": "B26"
+  },
+  {
+   "id": "P046",
+   "prenume": "Captilina",
+   "nume": "Znagoveanu",
+   "sex": "x",
+   "mama": "P038",
+   "tata": "P037",
+   "gen": 2,
+   "linie": "Megherlich Tatiana",
+   "note": "fata Parashca, tanti marusea ii stie, baiat mitka ce a murit",
+   "src": "B27"
+  },
+  {
+   "id": "P047",
+   "prenume": "Luca",
+   "nume": "Znagoveanu",
+   "sex": "y",
+   "mama": "P038",
+   "tata": "P037",
+   "gen": 2,
+   "linie": "Megherlich Tatiana",
+   "note": "fata Aniusha",
+   "src": "B28"
+  },
+  {
+   "id": "P048",
+   "prenume": "David",
+   "nume": "Znagoveanu",
+   "sex": "y",
+   "mama": "P038",
+   "tata": "P037",
+   "gen": 2,
+   "linie": "Megherlich Tatiana",
+   "note": "Stra-strabunicul lui Diet David a fost adus in scutece din Rusia. Strabunicul si bunicul lui Diet David s-au nascut in casa aceea, AL I Cuza (actuala Iezerului ) 66. Ceilalti Znagoveni s-au stins, neamul nostru a ramas.",
+   "src": "B29"
+  },
+  {
+   "id": "P049",
+   "prenume": "Grigore",
+   "nume": "Znagoveanu",
+   "sex": "y",
+   "mama": "P038",
+   "tata": "P037",
+   "gen": 2,
+   "linie": "Megherlich Tatiana",
+   "note": "(militian) l-a infiat pe Gicu, tatal lui Misu, sotul lui Mariana, sora lu' Vali",
+   "src": "B30"
+  },
+  {
+   "id": "P050",
+   "prenume": "Elena",
+   "nume": "Leonte",
+   "sex": "x",
+   "mama": "P040",
+   "tata": "P039",
+   "gen": 2,
+   "linie": "Megherlich Tatiana",
+   "note": "+Maxim =Sava, Elisabeta, Agripina ei au doi nepoti care sunt in timisoara. Fam Patap - Sava are doi baieti in TM – mihai  e arhitect, casa austria  .. Cornel, ing constructor",
+   "src": "B32"
+  },
+  {
+   "id": "P051",
+   "prenume": "Nadejda",
+   "nume": "Leonte",
+   "sex": "x",
+   "mama": "P040",
+   "tata": "P039",
+   "gen": 2,
+   "linie": "Megherlich Tatiana",
+   "note": "+Ivli=Dunea, Anastasia, Xenia,  nistor mihai prof univ. la fac filosofie iasi, studiat la skt petesbirg",
+   "src": "B33"
+  },
+  {
+   "id": "P052",
+   "prenume": "Feodosia",
+   "nume": "Leonte",
+   "sex": "x",
+   "mama": "P040",
+   "tata": "P039",
+   "gen": 2,
+   "linie": "Megherlich Tatiana",
+   "note": "nasa de botez a lu anit feneea, are un baiat Danila,. Fam Tifon casatorita cu un roman din Bulgaria",
+   "src": "B34"
+  },
+  {
+   "id": "P053",
+   "prenume": "Evdochia",
+   "nume": "Leonte",
+   "sex": "x",
+   "mama": "P040",
+   "tata": "P039",
+   "gen": 2,
+   "linie": "Megherlich Tatiana",
+   "note": "crescuta  la Tiraspol",
+   "src": "B35"
+  },
+  {
+   "id": "P054",
+   "prenume": "Vasilis",
+   "nume": "Leonte",
+   "sex": "y",
+   "mama": "P040",
+   "tata": "P039",
+   "gen": 2,
+   "linie": "Megherlich Tatiana",
+   "note": "fata aniusa mama lui max, politistu",
+   "src": "B36"
+  },
+  {
+   "id": "P055",
+   "prenume": "Astafei",
+   "sex": "y",
+   "mama": "P043",
+   "tata": "P042",
+   "gen": 3,
+   "linie": "Megherlich Tatiana",
+   "src": "C21"
+  },
+  {
+   "id": "P056",
+   "prenume": "Ana",
+   "nume": "Znagoveanu",
+   "sex": "x",
+   "mama": "P053",
+   "tata": "P048",
+   "gen": 3,
+   "linie": "Megherlich Tatiana",
+   "src": "C27"
+  },
+  {
+   "id": "P057",
+   "prenume": "Grigore",
+   "nume": "Znagoveanu",
+   "sex": "y",
+   "mama": "P053",
+   "tata": "P048",
+   "gen": 3,
+   "linie": "Megherlich Tatiana",
+   "src": "C28"
+  },
+  {
+   "id": "P058",
+   "prenume": "Frusina",
+   "nume": "Znagoveanu",
+   "sex": "x",
+   "mama": "P053",
+   "tata": "P048",
+   "loc": "Braila",
+   "gen": 3,
+   "linie": "Megherlich Tatiana",
+   "src": "C29"
+  },
+  {
+   "id": "P059",
+   "prenume": "Maxim",
+   "nume": "Znagoveanu",
+   "sex": "y",
+   "mama": "P053",
+   "tata": "P048",
+   "gen": 3,
+   "linie": "Megherlich Tatiana",
+   "src": "C30"
+  },
+  {
+   "id": "P060",
+   "prenume": "Feodosia",
+   "nume": "Znagoveanu",
+   "sex": "x",
+   "mama": "P053",
+   "tata": "P048",
+   "gen": 3,
+   "linie": "Megherlich Tatiana",
+   "src": "C31"
+  },
+  {
+   "id": "P061",
+   "prenume": "Toma",
+   "nume": "Znagoveanu",
+   "sex": "y",
+   "mama": "P053",
+   "tata": "P048",
+   "gen": 3,
+   "linie": "Megherlich Tatiana",
+   "src": "C32"
+  },
+  {
+   "id": "P062",
+   "prenume": "Marfa",
+   "nume": "Znagoveanu",
+   "sex": "x",
+   "mama": "P053",
+   "tata": "P048",
+   "gen": 3,
+   "linie": "Megherlich Tatiana",
+   "src": "C33"
+  },
+  {
+   "id": "P063",
+   "prenume": "Elena",
+   "nume": "Znagoveanu",
+   "sex": "x",
+   "mama": "P053",
+   "tata": "P048",
+   "gen": 3,
+   "linie": "Megherlich Tatiana",
+   "src": "C34"
+  },
+  {
+   "id": "P064",
+   "prenume": "Tatiana",
+   "sex": "x",
+   "mama": "P058",
+   "tata": "P055",
+   "loc": "Braila",
+   "gen": 4,
+   "linie": "Megherlich Tatiana",
+   "src": "D23"
+  },
+  {
+   "id": "P065",
+   "prenume": "Gavrila",
+   "sex": "y",
+   "mama": "P058",
+   "tata": "P055",
+   "gen": 4,
+   "linie": "Megherlich Tatiana",
+   "src": "D24"
+  },
+  {
+   "id": "P066",
+   "prenume": "Ana",
+   "sex": "x",
+   "mama": "P058",
+   "tata": "P055",
+   "gen": 4,
+   "linie": "Megherlich Tatiana",
+   "src": "D25"
+  },
+  {
+   "id": "P067",
+   "prenume": "Captiusha",
+   "nume": "Znagoveanu",
+   "sex": "x",
+   "tata": "P057",
+   "gen": 4,
+   "linie": "Megherlich Tatiana",
+   "note": "cea mai mica fata",
+   "src": "D28"
+  },
+  {
+   "id": "P068",
+   "nume": "Manolescu",
+   "sex": "y",
+   "gen": 1,
+   "linie": "Manolescu Vasile",
+   "eticheta": "bunicul patern al lui N. Manolescu",
+   "src": "A39"
+  },
+  {
+   "id": "P069",
+   "sex": "x",
+   "gen": 1,
+   "linie": "Manolescu Vasile",
+   "eticheta": "bunica paternă a lui N. Manolescu",
+   "src": "A40"
+  },
+  {
+   "id": "P070",
+   "sex": "y",
+   "gen": 1,
+   "linie": "Manolescu Vasile",
+   "eticheta": "bunicul matern al lui N. Manolescu",
+   "src": "A42"
+  },
+  {
+   "id": "P071",
+   "sex": "x",
+   "gen": 1,
+   "linie": "Manolescu Vasile",
+   "eticheta": "bunica maternă a lui N. Manolescu",
+   "src": "A43"
+  },
+  {
+   "id": "P072",
+   "nume": "Mototolea",
+   "sex": "y",
+   "gen": 1,
+   "linie": "Manolescu Vasile",
+   "eticheta": "bunicul patern al Constanței",
+   "src": "A46"
+  },
+  {
+   "id": "P073",
+   "sex": "x",
+   "gen": 1,
+   "linie": "Manolescu Vasile",
+   "eticheta": "bunica paternă a Constanței",
+   "src": "A47"
+  },
+  {
+   "id": "P074",
+   "sex": "y",
+   "gen": 1,
+   "linie": "Manolescu Vasile",
+   "eticheta": "bunicul matern al Constanței",
+   "src": "A49"
+  },
+  {
+   "id": "P075",
+   "sex": "x",
+   "gen": 1,
+   "linie": "Manolescu Vasile",
+   "eticheta": "bunica maternă a Constanței",
+   "src": "A50"
+  },
+  {
+   "id": "P076",
+   "nume": "Manolescu",
+   "sex": "y",
+   "mama": "P069",
+   "tata": "P068",
+   "gen": 2,
+   "linie": "Manolescu Vasile",
+   "eticheta": "tatăl lui N. Manolescu",
+   "src": "B40"
+  },
+  {
+   "id": "P077",
+   "sex": "x",
+   "mama": "P071",
+   "tata": "P070",
+   "gen": 2,
+   "linie": "Manolescu Vasile",
+   "eticheta": "mama lui N. Manolescu",
+   "src": "B42"
+  },
+  {
+   "id": "P078",
+   "nume": "Mototolea",
+   "sex": "y",
+   "mama": "P073",
+   "tata": "P072",
+   "gen": 2,
+   "linie": "Manolescu Vasile",
+   "eticheta": "tatăl Constanței",
+   "src": "B47"
+  },
+  {
+   "id": "P079",
+   "sex": "x",
+   "mama": "P075",
+   "tata": "P074",
+   "gen": 2,
+   "linie": "Manolescu Vasile",
+   "eticheta": "mama Constanței",
+   "src": "B49"
+  },
+  {
+   "id": "P080",
+   "prenume": "Nicolae",
+   "nume": "Manolescu",
+   "sex": "y",
+   "mama": "P077",
+   "tata": "P076",
+   "loc": "Cazasu, Braila",
+   "gen": 3,
+   "linie": "Manolescu Vasile",
+   "src": "C41"
+  },
+  {
+   "id": "P081",
+   "prenume": "Constanta",
+   "nume": "Mototolea",
+   "sex": "x",
+   "mama": "P079",
+   "tata": "P078",
+   "loc": "Scortaru Nou, Braila",
+   "gen": 3,
+   "linie": "Manolescu Vasile",
+   "src": "C48"
+  },
+  {
+   "id": "P082",
+   "prenume": "Vasile",
+   "nume": "Manolescu",
+   "sex": "y",
+   "mama": "P081",
+   "tata": "P080",
+   "loc": "Braila",
+   "gen": 4,
+   "linie": "Manolescu Vasile",
+   "src": "D43"
+  },
+  {
+   "id": "P083",
+   "prenume": "Costel",
+   "nume": "Manolescu",
+   "sex": "y",
+   "mama": "P081",
+   "tata": "P080",
+   "gen": 4,
+   "linie": "Manolescu Vasile",
+   "src": "D44"
+  },
+  {
+   "id": "P084",
+   "prenume": "Sandu",
+   "nume": "Manolescu",
+   "sex": "y",
+   "mama": "P081",
+   "tata": "P080",
+   "gen": 4,
+   "linie": "Manolescu Vasile",
+   "src": "D45"
+  },
+  {
+   "id": "P085",
+   "prenume": "Gabriel",
+   "nume": "Manolescu",
+   "sex": "y",
+   "mama": "P101",
+   "tata": "P082",
+   "gen": 5,
+   "linie": "Manolescu Vasile; Manolescu Elena",
+   "src": "E50"
+  },
+  {
+   "id": "P086",
+   "prenume": "Laura-Mihaela",
+   "nume": "Manolescu",
+   "sex": "x",
+   "mama": "P101",
+   "tata": "P082",
+   "loc": "Braila",
+   "gen": 5,
+   "linie": "Manolescu Vasile; Manolescu Elena",
+   "src": "E51"
+  },
+  {
+   "id": "P087",
+   "nume": "Ghimpe",
+   "sex": "y",
+   "gen": 2,
+   "linie": "Manolescu Elena",
+   "eticheta": "tatăl lui Anghel",
+   "src": "B52"
+  },
+  {
+   "id": "P088",
+   "nume": "Halatzi",
+   "sex": "y",
+   "gen": 1,
+   "linie": "Manolescu Elena",
+   "eticheta": "tatăl Irinei",
+   "src": "A54"
+  },
+  {
+   "id": "P089",
+   "sex": "x",
+   "gen": 1,
+   "linie": "Manolescu Elena",
+   "eticheta": "mama Irinei",
+   "src": "A55"
+  },
+  {
+   "id": "P090",
+   "prenume": "Irina",
+   "nume": "Halatzi",
+   "sex": "x",
+   "mama": "P089",
+   "tata": "P088",
+   "gen": 2,
+   "linie": "Manolescu Elena",
+   "note": "aparent grecoaiaca, Halatzi nume de fata",
+   "src": "B54"
+  },
+  {
+   "id": "P091",
+   "prenume": "Aurica",
+   "nume": "Ghimpe",
+   "sex": "x",
+   "mama": "P090",
+   "tata": "P087",
+   "gen": 3,
+   "linie": "Manolescu Elena",
+   "note": "Stoe casatorita cu Stefan Stoe: Vasile, Emilia, Tudor. Emilia : Dorina, Stela, Mariana. Stela: Andrei. Mariana: Vlad-Ionut",
+   "src": "C51"
+  },
+  {
+   "id": "P092",
+   "prenume": "Nicolae",
+   "nume": "Ghimpe",
+   "sex": "y",
+   "mama": "P090",
+   "tata": "P087",
+   "gen": 3,
+   "linie": "Manolescu Elena",
+   "note": "Dumitrel (casatorit cu Marioara, stateau langa Scoala 32): Stan, Paul",
+   "src": "C52"
+  },
+  {
+   "id": "P093",
+   "prenume": "Anghel",
+   "nume": "Ghimpe",
+   "sex": "y",
+   "mama": "P090",
+   "tata": "P087",
+   "loc": "satul Cioara, Braila",
+   "gen": 3,
+   "linie": "Manolescu Elena",
+   "src": "C53"
+  },
+  {
+   "id": "P094",
+   "nume": "Popovici",
+   "sex": "y",
+   "gen": 1,
+   "linie": "Manolescu Elena",
+   "eticheta": "tatăl lui N. Popovici",
+   "src": "A58"
+  },
+  {
+   "id": "P095",
+   "prenume": "Silvia",
+   "sex": "x",
+   "gen": 1,
+   "linie": "Manolescu Elena",
+   "src": "A59"
+  },
+  {
+   "id": "P096",
+   "prenume": "Neculai",
+   "nume": "Popovici",
+   "sex": "y",
+   "mama": "P095",
+   "tata": "P094",
+   "gen": 2,
+   "linie": "Manolescu Elena",
+   "src": "B59"
+  },
+  {
+   "id": "P097",
+   "nume": "Median",
+   "sex": "y",
+   "gen": 1,
+   "linie": "Manolescu Elena",
+   "eticheta": "tatăl Anei Median",
+   "src": "A61"
+  },
+  {
+   "id": "P098",
+   "sex": "x",
+   "gen": 1,
+   "linie": "Manolescu Elena",
+   "eticheta": "mama Anei Median",
+   "src": "A62"
+  },
+  {
+   "id": "P099",
+   "prenume": "Ana",
+   "nume": "Median",
+   "sex": "x",
+   "mama": "P098",
+   "tata": "P097",
+   "gen": 2,
+   "linie": "Manolescu Elena",
+   "note": "cs Popovici",
+   "src": "B61"
+  },
+  {
+   "id": "P100",
+   "prenume": "Silvia",
+   "nume": "Popovici",
+   "sex": "x",
+   "mama": "P099",
+   "tata": "P096",
+   "loc": "Nedelcu Chercea, Braila",
+   "gen": 3,
+   "linie": "Manolescu Elena",
+   "src": "C60"
+  },
+  {
+   "id": "P101",
+   "prenume": "Elena",
+   "nume": "Ghimpe",
+   "sex": "x",
+   "mama": "P100",
+   "tata": "P093",
+   "loc": "Braila",
+   "gen": 4,
+   "linie": "Manolescu Elena",
+   "src": "D56"
+  },
+  {
+   "id": "P102",
+   "prenume": "Nicolae",
+   "nume": "Ghimpe",
+   "sex": "y",
+   "mama": "P100",
+   "tata": "P093",
+   "gen": 4,
+   "linie": "Manolescu Elena",
+   "src": "D57"
+  }
+ ],
+ "couples": [
+  {
+   "id": "C001",
+   "a": "P001",
+   "b": "P002"
+  },
+  {
+   "id": "C002",
+   "a": "P003",
+   "b": "P004"
+  },
+  {
+   "id": "C003",
+   "a": "P005",
+   "b": "P006"
+  },
+  {
+   "id": "C004",
+   "a": "P007",
+   "b": "P008"
+  },
+  {
+   "id": "C005",
+   "a": "P009",
+   "b": "P010"
+  },
+  {
+   "id": "C006",
+   "a": "P011",
+   "b": "P017"
+  },
+  {
+   "id": "C007",
+   "a": "P022",
+   "b": "P026"
+  },
+  {
+   "id": "C008",
+   "a": "P027",
+   "b": "P064"
+  },
+  {
+   "id": "C009",
+   "a": "P030",
+   "b": "P086"
+  },
+  {
+   "id": "C010",
+   "a": "P033",
+   "b": "P034"
+  },
+  {
+   "id": "C011",
+   "a": "P035",
+   "b": "P036"
+  },
+  {
+   "id": "C012",
+   "a": "P037",
+   "b": "P038"
+  },
+  {
+   "id": "C013",
+   "a": "P039",
+   "b": "P040",
+   "tip": "căsătoriți",
+   "ordine": 1,
+   "note": "Castorit cu Palaheea"
+  },
+  {
+   "id": "C014",
+   "a": "P039",
+   "b": "P041",
+   "ordine": 2,
+   "note": "A doua soție a lui Trofim"
+  },
+  {
+   "id": "C015",
+   "a": "P042",
+   "b": "P043"
+  },
+  {
+   "id": "C016",
+   "a": "P048",
+   "b": "P053"
+  },
+  {
+   "id": "C017",
+   "a": "P055",
+   "b": "P058"
+  },
+  {
+   "id": "C018",
+   "a": "P057"
+  },
+  {
+   "id": "C019",
+   "a": "P068",
+   "b": "P069"
+  },
+  {
+   "id": "C020",
+   "a": "P070",
+   "b": "P071"
+  },
+  {
+   "id": "C021",
+   "a": "P072",
+   "b": "P073"
+  },
+  {
+   "id": "C022",
+   "a": "P074",
+   "b": "P075"
+  },
+  {
+   "id": "C023",
+   "a": "P076",
+   "b": "P077"
+  },
+  {
+   "id": "C024",
+   "a": "P078",
+   "b": "P079"
+  },
+  {
+   "id": "C025",
+   "a": "P080",
+   "b": "P081",
+   "tip": "căsătoriți",
+   "data": "25/01/1942",
+   "loc": "Braila"
+  },
+  {
+   "id": "C026",
+   "a": "P082",
+   "b": "P101"
+  },
+  {
+   "id": "C027",
+   "a": "P087",
+   "b": "P090"
+  },
+  {
+   "id": "C028",
+   "a": "P088",
+   "b": "P089"
+  },
+  {
+   "id": "C029",
+   "a": "P093",
+   "b": "P100",
+   "tip": "căsătoriți",
+   "data": "29/08/1948",
+   "loc": "Braila"
+  },
+  {
+   "id": "C030",
+   "a": "P094",
+   "b": "P095"
+  },
+  {
+   "id": "C031",
+   "a": "P097",
+   "b": "P098"
+  },
+  {
+   "id": "C032",
+   "a": "P096",
+   "b": "P099",
+   "tip": "căsătoriți",
+   "note": "cs Popovici"
+  }
+ ]
+}

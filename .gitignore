@@ -1,4 +1,4 @@
-# Never publish the unencrypted family data
+# Working files: only what tools/publish.mjs writes (data/, photos/) is public
 *.xlsx
 ~$*
 foto/
@@ -9,6 +9,6 @@ node_modules/
 # local preview settings for Claude
 .claude/
 
-# contain family names in plain text - keep on this PC only
+# internal notes and the one-time conversion script - keep on this PC only
 DESIGN.md
 tools/convert-chart.mjs

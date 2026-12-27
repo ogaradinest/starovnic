@@ -9,19 +9,8 @@
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <!-- password screen -->
-  <main id="lock" class="lock">
-    <form id="lock-form" class="lock-card" autocomplete="off">
-      <h1>Starovnic</h1>
-      <p class="eyebrow">Arbore genealogic de familie</p>
-      <label for="pw" class="field-label">Parola familiei</label>
-      <input id="pw" type="password" autocomplete="current-password" required>
-      <label class="check"><input id="remember" type="checkbox" checked> Ține-mă minte pe acest dispozitiv</label>
-      <button id="unlock" class="btn btn-primary" type="submit">Intră</button>
-      <p id="lock-msg" class="lock-msg" role="alert"></p>
-    </form>
-    <div class="stamp">otobrothers</div>
-  </main>
+  <!-- shown while the data loads, and if it can't be loaded -->
+  <main id="loading" class="loading"><p id="loading-msg" role="status">Se încarcă arborele…</p></main>
 
   <!-- the tree -->
   <div id="app" class="app" hidden>
@@ -35,7 +24,6 @@
       </div>
       <label for="line" class="sr-only">Linia familiei</label>
       <select id="line" class="select"><option value="">Toate liniile</option></select>
-      <button id="logout" class="btn btn-ghost" type="button">Ieșire</button>
     </header>
 
     <div id="viewport" class="viewport">

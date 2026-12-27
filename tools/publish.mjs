@@ -1,27 +1,24 @@
-// Publish — turns the Excel sheets `persoane` + `cupluri` into the encrypted
-// files the website reads:
-//   data/tree.enc      people, couples, owner's e-mail (one encrypted JSON)
-//   photos/<x>.enc     each photo listed in the `Foto` column, encrypted
+// Publish — turns the Excel sheets `persoane` + `cupluri` into the files the
+// website reads. NOT encrypted: everything written here is public once pushed.
+//   data/tree.json     people, couples, owner's e-mail
+//   photos/<x>.jpg     each photo listed in the `Foto` column
 //
 // Usage:  node tools/publish.mjs
-// It asks for the family password (or reads env STAROVNIC_PAROLA).
 // Settings live in tools/site.config.json (created on first run, never committed).
 
 import ExcelJS from 'exceljs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CONFIG = path.join(root, 'tools', 'site.config.json');
 // STAROVNIC_DATA_DIR: write somewhere else (used for test previews, so the real data/ is never touched)
-const DATA_FILE = path.join(process.env.STAROVNIC_DATA_DIR || path.join(root, 'data'), 'tree.enc');
+const DATA_FILE = path.join(process.env.STAROVNIC_DATA_DIR || path.join(root, 'data'), 'tree.json');
 const PHOTO_DIR_OUT = path.join(root, 'photos');
-const ITERATIONS = 600_000;
 
-const defaults = { email: '', excel: 'STAROVNIC WEBSITE (arbore).xlsx', fotoDir: 'foto' };
+const defaults = { email: '', excel: 'STAROVNIC WEBSITE (arbore).xlsx', fotoDir: 'foto', ascunde: [], dateNastere: false };
 if (!fs.existsSync(CONFIG)) {
   fs.writeFileSync(CONFIG, JSON.stringify(defaults, null, 2) + '\n');
   console.log(`Am creat ${path.relative(root, CONFIG)} — completează "email" acolo.`);
@@ -105,58 +102,22 @@ const goodCouples = couples.filter((c) => {
   return true;
 });
 
-// ── password & key ──────────────────────────────────────────────────
-function ask(question, hidden) {
-  return new Promise((resolve) => {
-    const rl = readline.createInterface({ input: process.stdin, output: process.stdout, terminal: true });
-    if (hidden) {
-      rl._writeToOutput = (s) => { rl.output.write(s.startsWith(question) ? question : s.replace(/[^\r\n]/g, '*')); };
-    }
-    rl.question(question, (a) => { rl.close(); resolve(a); });
-  });
+// ── private birth details ────────────────────────────────────────────
+// Birth dates are published only if "dateNastere" is true in site.config.json;
+// that also covers dates written in notes as "n. 17 iulie 1950" or "n. 17/07/1950".
+const BIRTH_IN_NOTE = /[\s,;]*(?<!\p{L})(?:n\.|n[aă]scut[aă]?)\s*(?:(?:[iî]n|pe|la)\s+)?(?:\d{1,2}[./-]\d{1,2}(?:[./-]\d{2,4})?|\d{1,2}\s+(?:ian|feb|mar|apr|mai|iun|iul|aug|sep|oct|noi|dec)\p{L}*\.?(?:\s+\d{4})?|\d{4})(?!\d)/giu;
+if (!cfg.dateNastere) {
+  for (const p of people) { p.nascut = ''; p.note = p.note.replace(BIRTH_IN_NOTE, '').trim(); }
 }
-const deriveKey = (pw, salt) => crypto.pbkdf2Sync(pw.normalize('NFC'), salt, ITERATIONS, 32, 'sha256');
-
-function encrypt(key, buf) {
-  const iv = crypto.randomBytes(12);
-  const c = crypto.createCipheriv('aes-256-gcm', key, iv);
-  return { iv, ct: Buffer.concat([c.update(buf), c.final(), c.getAuthTag()]) };
+// IDs listed under "ascunde" in site.config.json are published without birth date and place
+for (const id of cfg.ascunde) {
+  const p = byId.get(id);
+  if (!p) throw new Error(`„ascunde” din tools/site.config.json: ${id} nu există în persoane`);
+  p.nascut = ''; p.loc = '';
 }
-function decrypt(key, iv, ctWithTag) {
-  const d = crypto.createDecipheriv('aes-256-gcm', key, iv);
-  d.setAuthTag(ctWithTag.subarray(-16));
-  return Buffer.concat([d.update(ctWithTag.subarray(0, -16)), d.final()]);
-}
-
-const previous = fs.existsSync(DATA_FILE) ? JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')) : null;
-let password = process.env.STAROVNIC_PAROLA || (await ask('Parola familiei: ', true));
-if (!password) throw new Error('Parola e goală.');
-
-let salt, key;
-if (previous) {
-  const prevSalt = Buffer.from(previous.salt, 'base64');
-  const prevKey = crypto.pbkdf2Sync(password.normalize('NFC'), prevSalt, previous.iter, 32, 'sha256');
-  try {
-    decrypt(prevKey, Buffer.from(previous.iv, 'base64'), Buffer.from(previous.ct, 'base64'));
-    salt = prevSalt; key = prevKey; // same password as last time → keep salt (remembered logins keep working)
-  } catch {
-    if (process.env.STAROVNIC_PAROLA) {
-      if (process.env.STAROVNIC_PAROLA_NOUA !== '1') throw new Error('Parola diferă de cea folosită ultima dată. Setează STAROVNIC_PAROLA_NOUA=1 dacă e intenționat.');
-    } else {
-      console.log('\nParola NU se potrivește cu cea folosită ultima dată.');
-      const again = await ask('Dacă vrei o parolă NOUĂ, scrie-o încă o dată (altfel apasă Enter): ', true);
-      if (again !== password) throw new Error('Oprit — nimic nu s-a schimbat.');
-      console.log('Parolă nouă. Toată familia va trebui să o primească.');
-    }
-  }
-} else if (!process.env.STAROVNIC_PAROLA) {
-  const again = await ask('Repetă parola: ', true);
-  if (again !== password) throw new Error('Parolele nu se potrivesc. Nimic nu s-a schimbat.');
-}
-if (!key) { salt = crypto.randomBytes(16); key = deriveKey(password, salt); }
 
 // ── photos ───────────────────────────────────────────────────────────
-const MIME = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif' };
+const PHOTO_EXT = ['.jpg', '.jpeg', '.png', '.webp', '.gif'];
 fs.mkdirSync(PHOTO_DIR_OUT, { recursive: true });
 const keepPhotos = new Set();
 let photoCount = 0;
@@ -166,37 +127,33 @@ for (const p of people) {
   p.foto = [];
   for (const name of names) {
     const src = path.join(fotoDir, name);
-    const mime = MIME[path.extname(name).toLowerCase()];
-    if (!mime) { warn(`${p.id}: fotografia „${name}” nu e jpg/png/webp/gif — ignorată`); continue; }
+    const ext = path.extname(name).toLowerCase();
+    if (!PHOTO_EXT.includes(ext)) { warn(`${p.id}: fotografia „${name}” nu e jpg/png/webp/gif — ignorată`); continue; }
     if (!fs.existsSync(src)) { warn(`${p.id}: fotografia „${name}” nu există în ${cfg.fotoDir}/ — ignorată`); continue; }
-    // file name in the repo is a keyed hash, so it reveals nothing about who is in it
-    const out = crypto.createHmac('sha256', key).update(name).digest('hex').slice(0, 32) + '.enc';
+    // hashed file name: no spaces or diacritics in the web address
+    const out = crypto.createHash('sha256').update(name).digest('hex').slice(0, 32) + ext;
     if (!keepPhotos.has(out)) {
-      const { iv, ct } = encrypt(key, fs.readFileSync(src));
-      fs.writeFileSync(path.join(PHOTO_DIR_OUT, out), Buffer.concat([iv, ct]));
+      fs.copyFileSync(src, path.join(PHOTO_DIR_OUT, out));
       keepPhotos.add(out);
       photoCount++;
     }
-    p.foto.push({ file: out, type: mime });
+    p.foto.push({ file: out });
   }
 }
+// remove photos no longer listed (only files named by this script)
 for (const f of fs.readdirSync(PHOTO_DIR_OUT)) {
-  if (f.endsWith('.enc') && !keepPhotos.has(f)) fs.rmSync(path.join(PHOTO_DIR_OUT, f));
+  if (/^[0-9a-f]{32}\.\w+$/.test(f) && !keepPhotos.has(f)) fs.rmSync(path.join(PHOTO_DIR_OUT, f));
 }
 
-// ── write data/tree.enc ──────────────────────────────────────────────
+// ── write data/tree.json ──────────────────────────────────────────────
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([k, v]) => !k.startsWith('_') && v !== '' && !(Array.isArray(v) && !v.length)));
 const payload = {
   meta: { email: cfg.email, publicat: new Date().toISOString() },
   people: people.map((p) => clean({ ...p, gen: p.gen ? Number(p.gen) : '' })),
   couples: goodCouples.map((c) => clean({ ...c, ordine: c.ordine ? Number(c.ordine) : '' })),
 };
-const { iv, ct } = encrypt(key, Buffer.from(JSON.stringify(payload), 'utf8'));
 fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
-fs.writeFileSync(DATA_FILE, JSON.stringify({
-  v: 1, kdf: 'PBKDF2-SHA256', iter: ITERATIONS,
-  salt: salt.toString('base64'), iv: iv.toString('base64'), ct: ct.toString('base64'),
-}));
+fs.writeFileSync(DATA_FILE, JSON.stringify(payload, null, 1) + '\n');
 
 console.log(`\nGata: ${payload.people.length} persoane, ${payload.couples.length} cupluri, ${photoCount} fotografii → ${path.relative(root, DATA_FILE)}`);
 if (warnings.length) console.log(`\nAtenție (${warnings.length}):\n  • ` + warnings.join('\n  • '));
